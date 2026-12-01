@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe preliminar | Suelo, frass y crecimiento de maíz</title>
+<style>
+:root{--soil:#6d4326;--leaf:#39734b;--cream:#f7f4ed;--ink:#26312a;--muted:#5d6861;--line:#dedbd2;--blue:#4c78a8;--gold:#c9873e}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:54px 8vw 42px;background:linear-gradient(120deg,#244a36,#39734b);color:#fff}header .tag{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}h1{font-size:clamp(2rem,4vw,3.3rem);line-height:1.1;margin:.6rem 0 1rem}header p{max-width:850px;margin:0;color:#eef5ee}
+main{max-width:1100px;margin:0 auto;padding:28px 24px 64px}section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 3px 14px #34230d0a}h2{margin:0 0 12px;color:#28543b;font-size:1.55rem}h3{margin:22px 0 8px;color:var(--soil)}p{margin:.6rem 0}.callout{border-left:5px solid var(--gold);background:#fff8e9;padding:14px 18px;border-radius:6px}.caution{border-left:5px solid #bd5c42;background:#fff2ee;padding:14px 18px;border-radius:6px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#f7f8f5;border:1px solid var(--line);padding:16px;border-radius:10px}.card strong{display:block;color:var(--leaf);font-size:1.15rem}figure{margin:20px 0 10px}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}figcaption{font-size:.9rem;color:var(--muted);margin-top:8px}table{width:100%;border-collapse:collapse;margin:14px 0}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px 10px}th{background:#f3f6f1;color:#28543b}code{background:#f2f1ec;padding:2px 5px;border-radius:4px}a{color:#245d89}small,.muted{color:var(--muted)}footer{max-width:1100px;margin:auto;padding:0 24px 40px;color:var(--muted);font-size:.9rem}
+@media print{body{background:white}section{box-shadow:none;break-inside:avoid}header{padding:28px 6vw}}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">Informe de avance · Agroecología</div>
+  <h1>Suelo, frass de mosca soldado negra y crecimiento de maíz</h1>
+  <p>Resumen del archivo experimental, preparación de datos y gráficas exploratorias. El objetivo del proyecto es estudiar la recuperación del suelo mediante trasplante de suelo donante y enmiendas de frass, y relacionar los tratamientos con el crecimiento del maíz y futuros análisis de microbiota.</p>
+</header>
+<main>
+<section>
+  <h2>1. Objetivo y tratamientos</h2>
+  <p>El experimento compara distintas concentraciones de suelo donante con varias tasas de frass de mosca soldado negra. Se registran tres presentaciones: <b>húmedo</b>, <b>seco</b> y <b>autoclavado</b>, además de controles. La hoja de tratamientos para maíz contiene 84 registros experimentales.</p>
+  <div class="grid">
+    <div class="card"><strong>Suelo donante</strong>0%, 2.5%, 5%, 10% y 20%.</div>
+    <div class="card"><strong>Frass</strong>0%, 1%, 2%, 5%, 10% y 20%, según la matriz de tratamientos.</div>
+    <div class="card"><strong>Controles</strong>Incluyen tratamientos al 100%, representados aparte de la matriz combinada.</div>
+  </div>
+  <p class="muted">La imagen del diseño agrupa “seco” como una presentación. La equivalencia exacta entre “seco” y el tratamiento térmico a 65&nbsp;°C debe confirmarse con el protocolo de laboratorio.</p>
+  <figure><img src="Resumen_concentraciones_fertilizante.svg" alt="Matriz de concentraciones de suelo donante y frass"><figcaption>Figura 1. Combinaciones registradas en los tratamientos de maíz. Las franjas de color representan las presentaciones de frass.</figcaption></figure>
+</section>
+<section>
+  <h2>2. Preparación del archivo</h2>
+  <p>El libro <code>Experimentos_Maiz_Agave.xlsx</code> se convirtió a siete archivos CSV en UTF-8 con BOM para conservar acentos. Cada archivo corresponde a una hoja del libro:</p>
+  <ul>
+    <li><a href="Experimentos_Maiz_Agave_01_Tratamientos.csv">Tratamientos</a></li>
+    <li><a href="Experimentos_Maiz_Agave_02_Suelos.csv">Suelos</a></li>
+    <li><a href="Experimentos_Maiz_Agave_03_Maiz_Growth.csv">Crecimiento del maíz</a></li>
+    <li><a href="Experimentos_Maiz_Agave_04_Maiz_Development_SPAD.csv">Desarrollo y SPAD</a></li>
+    <li><a href="Experimentos_Maiz_Agave_05_Maiz_Harvest.csv">Cosecha</a></li>
+    <li><a href="Experimentos_Maiz_Agave_Agroecolog%C3%ADa.csv">Agroecología</a></li>
+    <li><a href="Experimentos_Maiz_Agave_Meta.csv">Metadatos</a></li>
+  </ul>
+  <p>El proceso se puede repetir con <a href="convertir_excel.py">convertir_excel.py</a>. Para las gráficas se utilizó <a href="graficar_experimento.py">graficar_experimento.py</a>.</p>
+  <p class="callout"><b>Librerías:</b> el proyecto ya declara pandas y plotnine. Se intentó preparar pandas, NumPy, SciPy, Plotly y openpyxl mediante <code>uv</code>, pero la descarga desde PyPI fue bloqueada por la conexión de este entorno. Por ello, los CSV y las gráficas actuales se generaron con Python estándar; aún no se hizo un análisis con pandas, NumPy, SciPy ni Plotly.</p>
+</section>
+<section>
+  <h2>3. Crecimiento del maíz en el tiempo</h2>
+  <p>Se relacionaron los identificadores de las plantas con la tabla de tratamientos y se calcularon promedios de altura para las rondas M1–M5. La fecha de cada ronda se expresó como días desde la siembra. Los promedios juntan distintas concentraciones de frass y suelo donante dentro de cada presentación.</p>
+  <figure><img src="Crecimiento_maiz_tiempo_altura.svg" alt="Altura promedio del maíz por tiempo y presentación del frass"><figcaption>Figura 2. Altura promedio por presentación. Es un resumen descriptivo agregado, no una comparación estadística de dosis.</figcaption></figure>
+  <table>
+    <thead><tr><th>Presentación</th><th>M1 (día 7)</th><th>M5 (día 34)</th></tr></thead>
+    <tbody>
+      <tr><td>Control</td><td>4.06 cm</td><td>21.39 cm</td></tr>
+      <tr><td>Húmedo</td><td>4.34 cm</td><td>22.26 cm</td></tr>
+      <tr><td>Seco</td><td>4.68 cm</td><td>39.88 cm</td></tr>
+      <tr><td>Autoclavado</td><td>4.70 cm</td><td>35.86 cm</td></tr>
+    </tbody>
+  </table>
+  <p>Estos valores son promedios de observaciones disponibles. No se ajustaron por concentración ni se aplicaron pruebas estadísticas; por eso no bastan para concluir qué tratamiento produjo el crecimiento observado.</p>
+  <p><a href="Resumen_crecimiento_maiz.csv">Descargar resumen de crecimiento (CSV)</a>.</p>
+</section>
+<section>
+  <h2>4. ¿El suelo donante parece no afectar la altura?</h2>
+  <p>Para evaluar esa observación se analizó la altura en M5 (día 34), usando plantas de las combinaciones factoriales con 0–20% de suelo donante y 0–20% de frass. Se dejaron fuera los controles extremos de 100%, que no forman parte de la matriz cruzada, y las plantas sin altura M5. El análisis incluye <b>456 plantas</b>; incorporó la réplica (R1–R6) como bloque y la combinación de presentación y dosis del frass como factor.</p>
+  <figure><img src="Efecto_suelo_donante_altura.svg" alt="Medias ajustadas de altura M5 por concentración de suelo donante con intervalos de confianza"><figcaption>Figura 3. Alturas M5 ajustadas por combinación de frass y réplica, promediadas por igual entre combinaciones. Las barras son intervalos de confianza del 95%. La prueba global evalúa si el suelo donante tiene algún efecto, incluido que su efecto cambie según el frass.</figcaption></figure>
+  <div class="callout"><b>Resultado exploratorio:</b> la prueba global detectó diferencias relacionadas con el suelo donante, <b>F(64, 371) = 1.80, p = 0.00047</b>. También se detectó una interacción entre suelo donante y condición de frass, <b>F(60, 371) = 1.46, p = 0.019</b>. Así que estos datos no respaldan la idea de que el suelo donante no afecte el crecimiento; sugieren que la relación puede variar según la presentación y dosis del frass.</div>
+  <p>Las medias ajustadas fueron aproximadamente 32.7, 34.3, 31.4, 29.5 y 32.5 cm para 0%, 2.5%, 5%, 10% y 20% de suelo donante, respectivamente. La prueba global no dice qué pares de concentraciones difieren; para eso harían falta comparaciones planificadas con ajuste por múltiples pruebas.</p>
+  <p class="muted">Es un análisis lineal exploratorio en una sola fecha. La validez del valor p depende de revisar residuos, variación similar entre grupos y el esquema real de asignación de las réplicas; esos diagnósticos aún no se han hecho. Un resultado significativo tampoco demuestra por sí solo un mecanismo biológico.</p>
+  <p><a href="Resumen_efecto_suelo.csv">Descargar medias ajustadas e intervalos (CSV)</a> · <a href="analizar_efecto_suelo.py">Ver el script de análisis</a>.</p>
+  <h3>Análisis estadísticos recomendados</h3>
+  <ol>
+    <li><b>Modelo factorial:</b> suelo donante × presentación/dosis del frass, con réplica como bloque. Permite separar el efecto promedio del suelo y comprobar si depende del frass. Este es el análisis exploratorio mostrado arriba.</li>
+    <li><b>Modelo mixto de crecimiento:</b> usar todas las fechas, con tiempo, suelo donante, frass y sus interacciones como efectos fijos, y planta como efecto aleatorio para reconocer que la misma planta se midió varias veces.</li>
+    <li><b>Prueba de equivalencia:</b> si se quiere sostener que el efecto del suelo es lo bastante pequeño para considerarlo irrelevante, definir primero un margen práctico (por ejemplo, cuántos centímetros serían una diferencia importante) y probar equivalencia. No encontrar significación en una prueba común no demostraría ausencia de efecto.</li>
+  </ol>
+</section>
+<section>
+  <h2>5. Indicador de hongos registrado</h2>
+  <p>En la hoja de crecimiento existen campos <code>M1_fungi</code> a <code>M6_fungi</code>, codificados como 0 o 1. La gráfica resume el porcentaje de registros con valor 1 por presentación y ronda; M6 no tenía observaciones completas y no se incluyó.</p>
+  <figure><img src="Indicador_hongos_maiz_por_fertilizante.svg" alt="Porcentaje de registros con fungi igual a uno, por presentación y ronda"><figcaption>Figura 4. Frecuencia del indicador <code>fungi = 1</code> en el registro de crecimiento; agrupa las dosis y concentraciones de suelo.</figcaption></figure>
+  <table>
+    <thead><tr><th>Presentación</th><th>M1, día 7</th><th>M5, día 34</th></tr></thead>
+    <tbody>
+      <tr><td>Control</td><td>16.67% (n=36)</td><td>27.78% (n=36)</td></tr>
+      <tr><td>Húmedo</td><td>90.38% (n=156)</td><td>72.44% (n=156)</td></tr>
+      <tr><td>Seco</td><td>91.67% (n=156)</td><td>61.54% (n=156)</td></tr>
+      <tr><td>Autoclavado</td><td>91.67% (n=156)</td><td>61.54% (n=156)</td></tr>
+    </tbody>
+  </table>
+  <p><a href="Resumen_indicador_hongos.csv">Descargar resumen del indicador (CSV)</a>.</p>
+  <div class="caution"><b>Alcance de esta gráfica:</b> los datos señalan más registros positivos del campo <code>fungi</code> en los grupos con frass que en el control. Esto es compatible con una asociación entre los tratamientos con frass y ese indicador registrado en las plantas. <b>No demuestra que los microorganismos provengan de la materia orgánica ni que haya aumentado la microbiota del suelo.</b> La hoja no define claramente el método o sitio de medición del campo <code>fungi</code>, y la gráfica reúne todas las dosis. Hace falta confirmar qué significa ese campo y medir directamente muestras de suelo para responder la pregunta de microbiota.</div>
+</section>
+<section>
+  <h2>6. Comparación de hongos, concentraciones y crecimiento</h2>
+  <p>Para comparar la interacción por tratamiento, se cruzaron los registros de <code>M5_fungi</code> y altura M5 con los niveles de suelo donante y frass. Cada panel corresponde a control, frass húmedo, seco o autoclavado; las filas son dosis de frass y las columnas, porcentaje de suelo donante. Se muestran las 80 combinaciones factoriales de maíz entre 0% y 20%; los controles al 100% quedan fuera de esta comparación.</p>
+  <figure><img src="Comparacion_hongos_por_tratamiento.svg" alt="Mapa del porcentaje de registros fungi positivos por tratamiento"><figcaption>Figura 5. Porcentaje de plantas con <code>fungi = 1</code> en M5 para cada combinación. “n” indica cuántos registros entraron en el porcentaje.</figcaption></figure>
+  <figure><img src="Comparacion_crecimiento_y_hongos.svg" alt="Mapa de altura promedio en M5 con porcentaje de fungi positivo para las mismas plantas"><figcaption>Figura 6. Altura promedio M5 en centímetros; debajo de cada altura aparece el porcentaje <code>fungi = 1</code> calculado usando las mismas plantas. Compara los patrones entre las dos variables dentro de cada tratamiento.</figcaption></figure>
+  <p>Al promediar las 25 combinaciones de dosis y suelo de cada presentación por igual, el control tuvo cerca de 21.2 cm y 23% de registros positivos; el frass húmedo, 22.4 cm y 71%; el seco, 39.9 cm y 63%; y el autoclavado, 36.2 cm y 63%. El húmedo muestra una señal <code>fungi</code> más alta que el seco, pero una altura promedio mucho menor. Por ello, el indicador de hongos no sigue por sí solo el patrón de crecimiento y no basta para explicar las diferencias.</p>
+  <p class="muted">Estos promedios son descriptivos y reúnen concentraciones distintas; no son una prueba causal ni significan que los hongos del suelo hayan producido el crecimiento. El registro <code>fungi</code> sigue necesitando una definición y método confirmados. El resumen celda por celda está en <a href="Resumen_comparativo_M5.csv">Resumen_comparativo_M5.csv</a>; las gráficas de referencia proporcionadas están disponibles como <a href="Indicador_hongos_maiz_por_fertilizante.svg">indicador de hongos agregado</a> y <a href="Resumen_concentraciones_fertilizante.svg">matriz de concentraciones</a>.</p>
+</section>
+<section>
+  <h2>7. Conclusión y siguiente paso</h2>
+  <p>Ya se organizaron los datos en CSV, se resumió la matriz de tratamientos y se generaron gráficas exploratorias de concentraciones, altura del maíz, efecto del suelo donante e indicador de hongos. El análisis de altura en M5 encontró evidencia de diferencias asociadas con el nivel de suelo donante y de que esas diferencias cambian según el frass; se deben revisar los supuestos y confirmar el resultado con un análisis de crecimiento repetido.</p>
+  <p>Para evaluar esa hipótesis, el siguiente paso es incorporar mediciones microbiológicas de suelo vinculadas a cada planta o tratamiento —por ejemplo, abundancia, diversidad o recuentos microbianos—, además de confirmar el protocolo y la definición del indicador <code>fungi</code>. Después se podrá comparar cada dosis y presentación por separado, considerando las réplicas.</p>
+</section>
+</main>
+<footer>Informe preliminar generado a partir del libro experimental y los CSV derivados. Las conclusiones son descriptivas y deben actualizarse cuando se integren mediciones directas de microbiota del suelo.</footer>
+</body>
+</html>
